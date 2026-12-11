@@ -159,7 +159,7 @@ public final class RailDirectorScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         extractTransparentBackground(graphics);
         graphics.fill(panelLeft, panelTop, panelLeft + PANEL_WIDTH, panelTop + PANEL_HEIGHT, 0xEE101010);
         graphics.outline(panelLeft, panelTop, PANEL_WIDTH, PANEL_HEIGHT, 0xFFCC3333);
@@ -181,7 +181,7 @@ public final class RailDirectorScreen extends Screen {
             panelLeft + 285, panelTop + 180, 0xFFB8B8B8, false);
         graphics.text(font, Component.literal(editingActive ? "Editing ACTIVE route" : "Editing INACTIVE route"),
             panelLeft + 285, panelTop + 202, SELECTED_TRACK, false);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     private void drawTracks(GuiGraphicsExtractor graphics) {
